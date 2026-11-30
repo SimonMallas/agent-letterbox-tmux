@@ -58,6 +58,8 @@ If Agent Letter Bridge is configured with this public helper as `ALB_BUS_BINARY`
    letterbox check
    ```
 
+3. Run `letterbox doctor` once at session start. Unknown is not proof of health or failure. To check a phone relay, set `ALB_BINARY` and `ALB_ROOT` to its absolute executable and root paths.
+
    Default check is an operational summary (display id, live/stale state, progress) and does not print bodies. Use `letterbox read <id-or-display-id-or-token>` for the exact durable letter. Task letters show `[UNACKED]` or `[ACCEPTED]`. Sidecar files are not extra mail.
 
 ## Task vs non-task

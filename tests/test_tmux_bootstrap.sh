@@ -72,6 +72,12 @@ tmux list-panes -a -F '#{pane_id}' | grep -Fx "$pane" >/dev/null || {
   exit 1
 }
 
+diagnostic="$(LETTERBOX_DIR="$box" LETTERBOX_AGENT=alpha TMUX="$(tmux display-message -p '#{socket_path}'),$$,0" TMUX_PANE="$pane" "$letterbox" doctor)"
+printf '%s\n' "$diagnostic" | grep -Fx 'registration: ok' >/dev/null || {
+  echo "live registration diagnostic failed: $diagnostic" >&2; exit 1;
+}
+printf '%s\n' 'tmux doctor live registration: PASS'
+
 # --- setup again to add an agent keeps the running ones (26 Oct) ---
 printf 'ghost\t%%999999\tgone\t2026-01-01T00:00:00Z\n' >> "$box/tmux-agents.tsv"
 HOME="$tmp/home" LETTERBOX_BIN_DIR="$tmp/bin" LETTERBOX_SKILLS_DIR="$tmp/skills" \
