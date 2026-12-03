@@ -170,7 +170,7 @@ The doorbell is the last act, never the first. Doorbell success (`submitted`) me
 7. Legacy `letterbox done --reply <file>` must refuse to close a letter that already has an `.md.ack` sidecar. Use `letterbox reply <id> result|nack` instead.
 8. `letterbox file` must refuse task letters (`requires_ack: true`).
 
-## CLI verbs (v0.2)
+## CLI verbs (lifecycle core)
 
 ```bash
 # New task or non-task letter (body on stdin)
@@ -242,7 +242,7 @@ The tmux adapter implements this contract for live terminal agents (live pane re
 
 - Ownership replies carry an optional additive `thread` field; existing letters remain valid.
 - **ACK is non-terminal**: it marks accepted work in progress.
-- All agents in a team should run the same v0.2 helper version.
+- All agents in a team should run the same helper version.
 - `.md.ack` sidecars represent accepted work in progress and must not be manually deleted.
 
 ## Leases
