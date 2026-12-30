@@ -234,12 +234,25 @@ if sys.argv[2] not in t:
 p.write_text(t.replace(sys.argv[2], sys.argv[3], 1))
 EOF
   [[ $? -eq 0 ]] || return 1
+  if [[ "$1" == collision ]]; then
+    python3 - "$d/letterbox" <<'EOF'
+import sys, pathlib
+p = pathlib.Path(sys.argv[1]); t = p.read_text()
+old = 'if [[ -f "$SCRIPT_DIR/../lib/fast/fastpath.py" ]] && command -v python3 >/dev/null 2>&1; then'
+if old not in t:
+    sys.exit(3)
+p.write_text(t.replace(old, 'if false; then', 1))
+EOF
+    [[ $? -eq 0 ]] || return 1
+  fi
   printf '%s' "$d/letterbox"
 }
 mlb() { local h="$1"; shift; LETTERBOX_DIR="$BOX" LETTERBOX_AGENT=alpha "$h" "$@" 2>&1; }
 
 # collision: disable the real hits>1 refusal in resolve_action_ref.
-if h="$(mutate collision 'if (( ${#hits[@]} > 1 )); then' 'if false; then')"; then
+if h="$(mutate collision 'if (( ${#hits[@]} > 1 )); then
+        echo "letterbox: ambiguous reference $(safe_id_out "$arg")' 'if false; then
+        echo "letterbox: ambiguous reference $(safe_id_out "$arg")')"; then
   if grep -q 'if false; then' "$h"; then
     if mlb "$h" read beef0003 >/dev/null 2>&1; then
       echo "[mut] ambiguity refusal disabled -> read resolved a colliding token"

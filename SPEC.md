@@ -79,8 +79,10 @@ DONE-WHEN: Report actionable correctness findings.
   enforce foreign ownership, or repair a malformed envelope.
 - Strict query keeps its compact-id UTC fallback for older letters without
   `sent`. Compatibility query reports unknown time for those letters.
-- No archive traversal and no archive verb. Archive presence must not be
-  reported as a complete absence.
+- Compatibility-v2 scans enumerate monthly `archive/processed/YYYY-MM` folders;
+  strict-v1 keeps the existing `inbox`/`processed` scope. `letterbox closeout`
+  moves finished, filed threads into those folders with exact plan approval and
+  rollback. Archive presence must not be reported as a complete absence.
 
 Types: `request`, `delegate`, `status`, `blocker`, `result`, `ack`, `nack`, `info`.
 
